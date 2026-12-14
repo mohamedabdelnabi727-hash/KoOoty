@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>koOoTy 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pink-primary: #ff4d88;
+      --pink-deep: #e62e6b;
+      --pink-soft: #ff85ad;
+      --pink-bg-1: #ffe6f0;
+      --pink-bg-2: #ffd1e3;
+      --pink-bg-3: #fff5f9;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --text-dark: #4a152b;
+      --text-muted: #8c4a64;
+      --shadow-pink: 0 12px 32px rgba(255, 77, 136, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(160deg, var(--pink-bg-1) 0%, var(--pink-bg-2) 50%, var(--pink-bg-3) 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Floating Background Hearts */
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-heart {
+      position: absolute;
+      bottom: -40px;
+      font-size: 18px;
+      opacity: 0.35;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.45;
+      }
+      85% {
+        opacity: 0.35;
+      }
+      100% {
+        transform: translateY(-110vh) rotate(360deg) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* Lock Screen */
+    #lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: linear-gradient(165deg, #ffd6e7 0%, #ffb3d1 50%, #ffe6f0 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    #lock-screen.hidden {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .lock-wrapper {
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
+      position: relative;
+    }
+
+    .lock-avatar-wrap {
+      width: 126px;
+      height: 126px;
+      margin: 0 auto -54px;
+      position: relative;
+      z-index: 2;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, #ffffff, #ff85ad);
+      box-shadow: 0 10px 25px rgba(230, 46, 107, 0.28);
+    }
+
+    .lock-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: #ffe0ec;
+    }
+
+    .lock-card {
+      background: linear-gradient(180deg, #ff5c93 0%, #ff3b7d 100%);
+      border-radius: 36px;
+      padding: 68px 24px 30px;
+      color: #ffffff;
+      box-shadow: 0 20px 45px rgba(230, 46, 107, 0.35);
+      position: relative;
+    }
+
+    .lock-title {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 2px;
+      letter-spacing: 0.5px;
+    }
+
+    .lock-subtitle {
+      font-family: 'Poppins', 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      opacity: 0.92;
+      margin-bottom: 22px;
+    }
+
+    .lock-label {
+      display: block;
+      text-align: left;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin: 0 0 6px 8px;
+      opacity: 0.95;
+    }
+
+    .password-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      border-radius: 50px;
+      padding: 14px 20px;
+      font-family: 'Poppins', 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      text-align: center;
+      color: var(--pink-deep);
+      background: #ffffff;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.08);
+      margin-bottom: 14px;
+      transition: transform 0.2s ease;
+    }
+
+    .password-input::placeholder {
+      color: #f29bb8;
+      font-weight: 500;
+    }
+
+    .unlock-btn {
+      width: 100%;
+      border: none;
+      border-radius: 50px;
+      padding: 13px 20px;
+      background: #ffffff;
+      color: var(--pink-deep);
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(138, 12, 56, 0.22);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .unlock-btn:active {
+      transform: scale(0.97);
+    }
+
+    .lock-error {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fff3b0;
+      min-height: 22px;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    .shake {
+      animation: shake 0.4s ease;
+    }
+
+    /* Main Content */
+    #main-content {
+      display: none;
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 26px 16px 125px;
+      animation: fadeInContent 0.8s ease forwards;
+    }
+
+    #main-content.visible {
+      display: block;
+    }
+
+    @keyframes fadeInContent {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Section */
+    .hero-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-pink);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      margin-bottom: 20px;
+    }
+
+    .hero-avatar {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--pink-primary);
+      box-shadow: 0 8px 22px rgba(255, 77, 136, 0.3);
+      margin-bottom: 12px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #ff4d88, #ff85ad);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 50px;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--pink-deep);
+      margin-bottom: 4px;
+    }
+
+    .hero-title span {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .hero-desc {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Section Card */
+    .section-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border-radius: 26px;
+      padding: 22px 18px;
+      box-shadow: var(--shadow-pink);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      margin-bottom: 20px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .section-header h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--pink-deep);
+    }
+
+    .section-header p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Countdown Grid */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      direction: ltr;
+    }
+
+    .time-box {
+      background: linear-gradient(180deg, #fff0f6 0%, #ffe0ed 100%);
+      border: 1px solid #ffc2da;
+      border-radius: 18px;
+      padding: 12px 6px;
+      text-align: center;
+    }
+
+    .time-num {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--pink-deep);
+      line-height: 1.2;
+      display: block;
+    }
+
+    .time-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 3px;
+      display: block;
+    }
+
+    .breakdown-pill {
+      margin-top: 14px;
+      background: #fff5f9;
+      border: 1px dashed #ff85ad;
+      border-radius: 14px;
+      padding: 8px 12px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--pink-deep);
+    }
+
+    /* Key Dates */
+    .dates-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .date-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #fff6fa;
+      border: 1px solid #ffd1e3;
+      border-radius: 18px;
+      padding: 12px 14px;
+    }
+
+    .date-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ff4d88, #ff85ad);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .date-info h3 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .date-info .date-tag {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--pink-deep);
+      display: block;
+    }
+
+    .date-info p {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Photo Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .photo-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 7px 7px 10px;
+      box-shadow: 0 6px 18px rgba(230, 46, 107, 0.12);
+      border: 1px solid #ffe0ed;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .photo-card:active {
+      transform: scale(0.97);
+    }
+
+    .photo-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 13px;
+      display: block;
+      background: #ffe6f0;
+    }
+
+    .photo-caption {
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-top: 7px;
+    }
+
+    /* Scratch Card */
+    .scratch-container {
+      position: relative;
+      width: 100%;
+      min-height: 230px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #fff0f6 0%, #ffe3ef 100%);
+      border: 2px dashed #ff6699;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px 18px;
+      user-select: none;
+    }
+
+    .secret-message {
+      text-align: center;
+      font-size: 1.03rem;
+      line-height: 1.85;
+      font-weight: 700;
+      color: var(--text-dark);
+      z-index: 1;
+    }
+
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      cursor: grab;
+      touch-action: none;
+      transition: opacity 0.6s ease;
+    }
+
+    #scratch-canvas.revealed {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .reset-scratch-btn {
+      display: block;
+      margin: 12px auto 0;
+      background: transparent;
+      border: 1.5px solid var(--pink-soft);
+      color: var(--pink-deep);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 50px;
+      cursor: pointer;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(30, 8, 18, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 20px;
+      border: 3px solid #fff;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Bottom Floating Music Player */
+    .music-bar {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 496px;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid #ffc2da;
+      border-radius: 24px;
+      padding: 10px 14px;
+      box-shadow: 0 10px 30px rgba(230, 46, 107, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .song-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .music-disc {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff4d88, #ff85ad);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(255, 77, 136, 0.35);
+    }
+
+    .music-disc.playing {
+      animation: spinDisc 5s linear infinite;
+    }
+
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .song-text {
+      min-width: 0;
+    }
+
+    .song-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .song-artist {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--pink-deep);
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      direction: ltr;
+    }
+
+    .ctrl-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: #fff0f6;
+      color: var(--pink-deep);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease;
+    }
+
+    .ctrl-btn.play-main {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, #ff4d88, #e62e6b);
+      color: #fff;
+      font-size: 1.05rem;
+      box-shadow: 0 4px 12px rgba(230, 46, 107, 0.35);
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.92);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Hearts Background -->
+  <div class="floating-hearts" id="floating-hearts"></div>
+
+  <!-- Password Lock Screen -->
+  <div id="lock-screen">
+    <div class="lock-wrapper">
+      <div class="lock-avatar-wrap">
+        <img src="avatar.jpg" alt="koOoTy" class="lock-avatar" onerror="this.style.display='none'" />
+      </div>
+      <div class="lock-card" id="lock-card">
+        <h1 class="lock-title">جاهزة؟؟</h1>
+        <p class="lock-subtitle">koOoTy • my everything</p>
+        <label class="lock-label" for="pass-input">Password</label>
+        <input
+          type="password"
+          id="pass-input"
+          class="password-input"
+          placeholder="password"
+          autocomplete="off"
+        />
+        <button type="button" class="unlock-btn" id="unlock-btn">افتحي المفاجأة 💖</button>
+        <div class="lock-error" id="lock-error"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero-card">
+      <img src="avatar.jpg" alt="koOoTy" class="hero-avatar" onerror="this.style.display='none'" />
+      <div class="hero-badge">كل سنة وانتي معايا 🎂✨</div>
+      <h1 class="hero-title">أهلاً يا <span>koOoTy</span> ❤</h1>
+      <p class="hero-desc">صفحة صغيرة معمولة مخصوص عشانك يا نور عيني</p>
+    </section>
+
+    <!-- Countdown Section -->
+    <section class="section-card">
+      <div class="section-header">
+        <h2>عدّاد حبّنا سوا ⏳💕</h2>
+        <p>من يوم 18 / 8 / 2024 لحد اللحظة دي</p>
+      </div>
+      <div class="countdown-grid">
+        <div class="time-box">
+          <span class="time-num" id="cd-days">0</span>
+          <span class="time-label">يوم</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="cd-hours">00</span>
+          <span class="time-label">ساعة</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="cd-mins">00</span>
+          <span class="time-label">دقيقة</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="cd-secs">00</span>
+          <span class="time-label">ثانية</span>
+        </div>
+      </div>
+      <div class="breakdown-pill" id="breakdown-text">بنحسب كل ثانية معاكي...</div>
+    </section>
+
+    <!-- Key Milestones -->
+    <section class="section-card">
+      <div class="section-header">
+        <h2>تواريخ محفورة في قلبي 📅💖</h2>
+        <p>أهم محطات حكايتنا سوا</p>
+      </div>
+      <div class="dates-list">
+        <div class="date-item">
+          <div class="date-icon">✨</div>
+          <div class="date-info">
+            <span class="date-tag">14 / 08 / 2024</span>
+            <h3>بداية أجمل حكاية</h3>
+            <p>اليوم اللي نورتي فيه دنيتي وبقيتي كل حياتي</p>
+          </div>
+        </div>
+        <div class="date-item">
+          <div class="date-icon">💫</div>
+          <div class="date-info">
+            <span class="date-tag">10 / 08 / 2025</span>
+            <h3>تاريخ مميز لينا</h3>
+            <p>ذكرى حلوة مابتتنسيش أبداً يا كوتي</p>
+          </div>
+        </div>
+        <div class="date-item">
+          <div class="date-icon">🎂</div>
+          <div class="date-info">
+            <span class="date-tag">كل سنة وانتي طيبة</span>
+            <h3>العمر الطويل ليكي معايا</h3>
+            <p>ربنا يديمك نعمة في حياتي وميحرمنيش منك أبداً</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photo Gallery -->
+    <section class="section-card">
+      <div class="section-header">
+        <h2>ذكرياتنا سوا 📸🌸</h2>
+        <p>دوسي على أي صورة عشان تكبريها</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="photo-card" onclick="openLightbox('photo1.jpg')">
+          <img src="photo1.jpg" alt="ذكرياتنا 1" />
+          <div class="photo-caption">أجمل ضحكة 💕</div>
+        </div>
+        <div class="photo-card" onclick="openLightbox('photo2.jpg')">
+          <img src="photo2.jpg" alt="ذكرياتنا 2" />
+          <div class="photo-caption">بنتي وحبيبتي 🌸</div>
+        </div>
+        <div class="photo-card" onclick="openLightbox('photo3.jpg')">
+          <img src="photo3.jpg" alt="ذكرياتنا 3" />
+          <div class="photo-caption">أحلى أيامنا ✨</div>
+        </div>
+        <div class="photo-card" onclick="openLightbox('photo4.jpg')">
+          <img src="photo4.jpg" alt="ذكرياتنا 4" />
+          <div class="photo-caption">نور عيني ❤</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scratch Card -->
+    <section class="section-card">
+      <div class="section-header">
+        <h2>رسالة من قلبي ليكي 💌</h2>
+        <p>امسحي الكارت بصباعك عشان تشوفي الكلام</p>
+      </div>
+      <div class="scratch-container" id="scratch-box">
+        <p class="secret-message">
+          كل سنه وانتي طيبه يا كوتي و كل سنه وانتي حبيبتي و بنتي و صاحبتي و العمر الطويل ليكي واحنا مع بعض انا عارف اني عصبي و بزعلك بس ده طبعي وان شاء الله هيتغير و عاوزك تعرفي والله اني بحبك اوي اوي اوي والله و كل سنه وانتي طيبه يا نور عيني ❤
+        </p>
+        <canvas id="scratch-canvas"></canvas>
+      </div>
+      <button type="button" class="reset-scratch-btn" id="reset-scratch">تغطية الكارت تاني ✨</button>
+    </section>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="صورة مكبرة" />
+  </div>
+
+  <!-- Music Player -->
+  <div class="music-bar" id="music-bar" style="display: none;">
+    <div class="song-meta">
+      <div class="music-disc" id="music-disc">🎵</div>
+      <div class="song-text">
+        <div class="song-title" id="song-title">مفيش عشق إلا عينا</div>
+        <div class="song-artist" id="song-sub">أغنية 1 من 2 • koOoTy</div>
+      </div>
+    </div>
+    <div class="player-controls">
+      <button type="button" class="ctrl-btn" id="prev-btn" aria-label="السابق">⏮</button>
+      <button type="button" class="ctrl-btn play-main" id="play-btn" aria-label="تشغيل">▶</button>
+      <button type="button" class="ctrl-btn" id="next-btn" aria-label="التالي">⏭</button>
+    </div>
+    <audio id="audio-player" preload="metadata"></audio>
+  </div>
+
+  <script>
+    // 1. Floating Background Hearts
+    (function createFloatingHearts() {
+      const container = document.getElementById('floating-hearts');
+      const icons = ['💖', '💕', '🌸', '💗', '✨'];
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement('span');
+        el.className = 'bg-heart';
+        el.textContent = icons[i % icons.length];
+        el.style.left = Math.random() * 100 + '%';
+        el.style.animationDuration = (7 + Math.random() * 7) + 's';
+        el.style.animationDelay = (Math.random() * 6) + 's';
+        el.style.fontSize = (14 + Math.random() * 14) + 'px';
+        container.appendChild(el);
+      }
+    })();
+
+    // 2. Password Unlock Logic
+    const CORRECT_PASS = '1082025';
+    const lockScreen = document.getElementById('lock-screen');
+    const lockCard = document.getElementById('lock-card');
+    const passInput = document.getElementById('pass-input');
+    const unlockBtn = document.getElementById('unlock-btn');
+    const lockError = document.getElementById('lock-error');
+    const mainContent = document.getElementById('main-content');
+    const musicBar = document.getElementById('music-bar');
+
+    function tryUnlock() {
+      const val = passInput.value.trim();
+      if (val === CORRECT_PASS) {
+        lockError.textContent = '';
+        lockScreen.classList.add('hidden');
+        mainContent.classList.add('visible');
+        musicBar.style.display = 'flex';
+        setTimeout(() => {
+          lockScreen.style.display = 'none';
+          initScratchCard();
+        }, 650);
+        playCurrentSong();
+      } else {
+        lockError.textContent = 'الباسورد غلط يا كوتي، جربي تاني 💕';
+        lockCard.classList.remove('shake');
+        void lockCard.offsetWidth;
+        lockCard.classList.add('shake');
+      }
+    }
+
+    unlockBtn.addEventListener('click', tryUnlock);
+    passInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') tryUnlock();
+    });
+
+    // 3. Live Countdown Since 18/8/2024
+    const startDate = new Date(2024, 7, 18, 0, 0, 0); // Month is 0-indexed: 7 = August
+
+    function updateCountdown() {
+      const now = new Date();
+      let diff = now - startDate;
+      if (diff < 0) diff = 0;
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const mins = Math.floor((totalSeconds % 3600) / 60);
+      const secs = totalSeconds % 60;
+
+      document.getElementById('cd-days').textContent = days;
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+
+      // Calculate exact years, months, days breakdown
+      let years = now.getFullYear() - startDate.getFullYear();
+      let months = now.getMonth() - startDate.getMonth();
+      let remDays = now.getDate() - startDate.getDate();
+
+      if (remDays < 0) {
+        months -= 1;
+        const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+        remDays += prevMonth.getDate();
+      }
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+
+      document.getElementById('breakdown-text').textContent =
+        `يعني ${years} سنة و ${months} شهر و ${remDays} يوم مع بعض 💖`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 4. Scratch Card Canvas
+    const canvas = document.getElementById('scratch-canvas');
+    const scratchBox = document.getElementById('scratch-box');
+    const resetScratchBtn = document.getElementById('reset-scratch');
+    let isDrawing = false;
+    let isRevealed = false;
+
+    function initScratchCard() {
+      const rect = scratchBox.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      canvas.classList.remove('revealed');
+      isRevealed = false;
+
+      const ctx = canvas.getContext('2d');
+      ctx.globalCompositeOperation = 'source-over';
+
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, '#ff75a0');
+      grad.addColorStop(0.5, '#ff4d88');
+      grad.addColorStop(1, '#ff8fb3');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Decorative dots
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+      for (let i = 0; i < 45; i++) {
+        ctx.beginPath();
+        ctx.arc(Math.random() * canvas.width, Math.random() * canvas.height, 2 + Math.random() * 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 18px Cairo, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('✨ امسحي هنا بصباعك يا koOoTy ✨', canvas.width / 2, canvas.height / 2);
+    }
+
+    function scratchAt(x, y) {
+      if (isRevealed) return;
+      const ctx = canvas.getContext('2d');
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(x, y, 26, 0, Math.PI * 2);
+      ctx.fill();
+      checkScratchProgress();
+    }
+
+    let checkThrottle = 0;
+    function checkScratchProgress() {
+      const now = Date.now();
+      if (now - checkThrottle < 250) return;
+      checkThrottle = now;
+
+      const ctx = canvas.getContext('2d');
+      const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let transparent = 0;
+      const total = pixels.length / 4;
+      for (let i = 3; i < pixels.length; i += 16) {
+        if (pixels[i] === 0) transparent++;
+      }
+      if (transparent / (total / 4) > 0.45) {
+        isRevealed = true;
+        canvas.classList.add('revealed');
+      }
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches ? e.touches[0] : e;
+      return {
+        x: touch.clientX - rect.left,
+        y: touch.clientY - rect.top
+      };
+    }
+
+    canvas.addEventListener('mousedown', (e) => {
+      isDrawing = true;
+      const pos = getPos(e);
+      scratchAt(pos.x, pos.y);
+    });
+    canvas.addEventListener('mousemove', (e) => {
+      if (!isDrawing) return;
+      const pos = getPos(e);
+      scratchAt(pos.x, pos.y);
+    });
+    window.addEventListener('mouseup', () => { isDrawing = false; });
+
+    canvas.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      isDrawing = true;
+      const pos = getPos(e);
+      scratchAt(pos.x, pos.y);
+    }, { passive: false });
+
+    canvas.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      if (!isDrawing) return;
+      const pos = getPos(e);
+      scratchAt(pos.x, pos.y);
+    }, { passive: false });
+
+    canvas.addEventListener('touchend', () => { isDrawing = false; });
+    resetScratchBtn.addEventListener('click', initScratchCard);
+
+    // 5. Lightbox
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    // 6. Dual-Song Audio Player
+    const playlist = [
+      { title: 'مفيش عشق إلا عينا', file: 'song1.mp3' },
+      { title: 'يا حبيبي', file: 'song2.mp3' }
+    ];
+    let currentTrack = 0;
+    const audio = document.getElementById('audio-player');
+    const playBtn = document.getElementById('play-btn');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const songTitle = document.getElementById('song-title');
+    const songSub = document.getElementById('song-sub');
+    const musicDisc = document.getElementById('music-disc');
+
+    function loadTrack(index) {
+      currentTrack = (index + playlist.length) % playlist.length;
+      audio.src = playlist[currentTrack].file;
+      songTitle.textContent = playlist[currentTrack].title;
+      songSub.textContent = `أغنية ${currentTrack + 1} من ${playlist.length} • koOoTy`;
+    }
+
+    function playCurrentSong() {
+      if (!audio.src) loadTrack(currentTrack);
+      audio.play().then(() => {
+        playBtn.textContent = '⏸';
+        musicDisc.classList.add('playing');
+      }).catch(() => {
+        playBtn.textContent = '▶';
+        musicDisc.classList.remove('playing');
+      });
+    }
+
+    playBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        playCurrentSong();
+      } else {
+        audio.pause();
+        playBtn.textContent = '▶';
+        musicDisc.classList.remove('playing');
+      }
+    });
+
+    prevBtn.addEventListener('click', () => {
+      loadTrack(currentTrack - 1);
+      playCurrentSong();
+    });
+
+    nextBtn.addEventListener('click', () => {
+      loadTrack(currentTrack + 1);
+      playCurrentSong();
+    });
+
+    audio.addEventListener('ended', () => {
+      loadTrack(currentTrack + 1);
+      playCurrentSong();
+    });
+
+    loadTrack(0);
+  </script>
+</body>
+</html>
